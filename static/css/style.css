@@ -1,0 +1,22 @@
+/* 自定义样式补充 */
+.prose {
+    max-width: none;
+}
+.prose p {
+    margin: 0.5em 0;
+}
+/* 书卷翻页效果 */
+#treeSvg {
+    background: #f9f7f4;
+    border-radius: 8px;
+}
+/* 水墨标尺 canvas 位置 */
+#rulerCanvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 64px;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}

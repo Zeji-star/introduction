@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三槐堂王氏 · 生平册</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jade: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80', 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d' },
+                        gold: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' },
+                        cinnabar: { 50: '#fef2f2', 100: '#fee2e2', 200: '#fecaca', 300: '#fca5a5', 400: '#f87171', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c', 800: '#991b1b', 900: '#7f1d1d' },
+                        ink: { 900: '#0a0a0a', 800: '#171717', 700: '#262626', 600: '#404040' }
+                    },
+                    fontFamily: {
+                        serif: ['Noto Serif SC', 'SimSun', 'serif'],
+                        display: ['Ma Shan Zheng', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入图标库 Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Noto Serif SC', serif; }
+        .display-font { font-family: 'Ma Shan Zheng', cursive; }
+
+        /* 八卦旋转动画 */
+        @keyframes bagua-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .bagua-spin { animation: bagua-rotate 60s linear infinite; }
+        .bagua-spin-reverse { animation: bagua-rotate 45s linear infinite reverse; }
+
+        /* 光晕效果 */
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .glow-effect { animation: glow-pulse 3s ease-in-out infinite; }
+
+        /* 卷轴展开效果 */
+        @keyframes scroll-unfold {
+            from { max-height: 0; opacity: 0; }
+            to { max-height: 2000px; opacity: 1; }
+        }
+        .scroll-unfold { animation: scroll-unfold 1s ease-out forwards; }
+
+        /* 墨迹晕染效果 */
+        @keyframes ink-spread {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .ink-spread { animation: ink-spread 0.8s ease-out forwards; }
+
+        /* 玻璃态效果 */
+        .glass-card {
+            background: rgba(22, 22, 22, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(180, 83, 9, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 3D翻书效果 - 保留原有样式 */
+        #book-pages {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .book-page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: left center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .book-page:nth-child(odd) {
+            background: #fdfbf7;
+        }
+        
+        .book-page:nth-child(even) {
+            background: #f5f1e8;
+        }
+        
+        /* 翻页动画 */
+        .book-page.flipping {
+            transform: rotateY(-180deg);
+            z-index: 10;
+        }
+        
+        /* 成员详情页样式 */
+        .member-detail-page {
+            background: #fdfbf7;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+        }
+        
+        /* 简介页样式 */
+        .intro-page {
+            background: #f5f1e8;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+        }
+        
+        /* 自定义滚动条 */
+        .member-detail-page::-webkit-scrollbar,
+        .intro-page::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .member-detail-page::-webkit-scrollbar-track {
+            background: #e2d5c0;
+            border-radius: 3px;
+        }
+        
+        .member-detail-page::-webkit-scrollbar-thumb {
+            background: #b59b7c;
+            border-radius: 3px;
+        }
+        
+        .intro-page::-webkit-scrollbar-track {
+            background: #d9cdb8;
+            border-radius: 3px;
+        }
+        
+        .intro-page::-webkit-scrollbar-thumb {
+            background: #a58b6f;
+            border-radius: 3px;
+        }
+
+        /* 激活状态样式 */
+        .nav-active {
+            color: #fbbf24 !important;
+            border-bottom: 2px solid #fbbf24;
+            padding-bottom: 4px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen" style="background-color: #f5f0e6;">
+
+<!-- 主容器 -->
+<div class="relative z-10">
+    <!-- 导航栏 - 使用古风设计 (与 index.html 完全一致) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center shadow-lg shadow-gold-500/30">
+                        <span class="text-ink-900 font-bold text-lg display-font">王</span>
+                    </div>
+                    <span class="display-font text-xl md:text-2xl text-gold-400">王氏宗族</span>
+                </div>
+                <div class="hidden lg:flex items-center gap-6 text-sm text-amber-100">
+                    <a href="index.html" class="hover:text-gold-400 transition-colors">宗族起源</a>
+                    <a href="static_members.html" class="hover:text-gold-400 transition-colors">成员列表</a>
+                    <a href="static_tree.html" class="hover:text-gold-400 transition-colors">族谱树</a>
+                    <a href="static_timeline.html" class="hover:text-gold-400 transition-colors">时间轴</a>
+                    <a href="static_statistics.html" class="hover:text-gold-400 transition-colors">统计分析</a>
+                    <a href="static_biography.html" class="text-gold-400 border-b-2 border-gold-400 pb-1 transition-colors">生平册</a>
+                    <a href="static_picture.html" class="hover:text-gold-400 transition-colors">族谱图片</a>
+                </div>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-gold-400">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden lg:hidden glass-card border-t border-gold-900/30">
+            <div class="px-4 py-3 space-y-2 text-sm text-amber-100">
+                <a href="index.html" class="block py-2 hover:text-gold-400">宗族起源</a>
+                <a href="static_members.html" class="block py-2 hover:text-gold-400">成员列表</a>
+                <a href="static_tree.html" class="block py-2 hover:text-gold-400">族谱树</a>
+                <a href="static_timeline.html" class="block py-2 hover:text-gold-400">时间轴</a>
+                <a href="static_statistics.html" class="block py-2 hover:text-gold-400">统计分析</a>
+                <a href="static_biography.html" class="block py-2 text-gold-400 border-b-2 border-gold-400">生平册</a>
+                <a href="static_picture.html" class="block py-2 hover:text-gold-400">族谱图片</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 书卷容器 (保留原有黑色背景) -->
+    <div class="relative w-full h-full min-h-screen bg-gradient-to-br from-stone-800 via-stone-900 to-stone-950 overflow-hidden" style="padding-top: 80px;">
+        <!-- 背景纹理 -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E&quot;);"></div>
+        </div>
+
+        <!-- 右上角工具按钮 -->
+        <div class="absolute top-4 right-4 flex items-center gap-2 z-30" style="top: 84px;">
+            <button id="searchBtn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white backdrop-blur-sm" title="搜索人物 (Ctrl+F)">
+                <i data-lucide="search" class="w-5 h-5 mx-auto"></i>
+            </button>
+            <button id="fullscreenBtn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white backdrop-blur-sm" title="全屏 (F)">
+                <i data-lucide="maximize" class="w-5 h-5 mx-auto"></i>
+            </button>
+            <button id="homeBtn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white backdrop-blur-sm" title="返回封面">
+                <i data-lucide="book-open" class="w-5 h-5 mx-auto"></i>
+            </button>
+        </div>
+
+        <!-- 书卷容器 -->
+        <div class="relative flex items-center justify-center min-h-[calc(100vh-80px)] p-4 sm:p-8">
+            <div class="relative w-full max-w-2xl" style="perspective: 2000px;" id="book-container">
+                <!-- 书脊 -->
+                <div class="absolute left-0 top-2 bottom-2 w-3 bg-gradient-to-r from-amber-950 via-amber-900 to-amber-800 rounded-l-md shadow-lg z-10"></div>
+                
+                <!-- 3D书页容器 -->
+                <div class="relative ml-3 aspect-[3/4] w-full" style="transform-style: preserve-3d;" id="book-pages">
+                    <!-- 封面页 (第0页) - 初始显示 -->
+                    <div class="absolute inset-0 w-full h-full book-page front-cover" data-page="0" style="transform: translateZ(0px); backface-visibility: hidden; display: block;">
+                        <div class="w-full h-full bg-gradient-to-br from-amber-900 via-amber-800 to-amber-950 rounded-r-lg shadow-2xl flex flex-col items-center justify-center p-8 relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-20" style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23d4a574' fill-opacity='0.4'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3Cpath d='M6 5V0H5v5H0v1h5v94h1V6h94V5H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E&quot;);"></div>
+                            <div class="absolute left-0 inset-y-0 w-6 bg-gradient-to-r from-amber-950/80 to-transparent"></div>
+                            <div class="relative z-10 text-center">
+                                <div class="mb-8">
+                                    <i data-lucide="book-open" class="w-16 h-16 sm:w-24 sm:h-24 mx-auto text-amber-200/80"></i>
+                                </div>
+                                <h1 class="text-4xl sm:text-6xl font-serif font-bold text-amber-100 tracking-widest mb-6 drop-shadow-lg">王氏生平</h1>
+                                <div class="h-px w-32 mx-auto bg-gradient-to-r from-transparent via-amber-300/60 to-transparent mb-6"></div>
+                                <p class="text-amber-200/70 text-lg sm:text-xl font-serif tracking-wide">传承家族记忆 · 铭记先人功德</p>
+                                <p class="text-amber-300/50 text-sm mt-8 font-serif">共收录 <span id="total-members-count">0</span> 位族人生平</p>
+                            </div>
+                            <div class="absolute bottom-8 inset-x-0 text-center">
+                                <p class="text-amber-200/50 text-sm animate-pulse">点击右侧按钮开始阅读 →</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 封底页 (留作背面) -->
+                    <div class="absolute inset-0 w-full h-full book-page back-cover" data-page="-1" style="transform: translateZ(-2px) rotateY(180deg); backface-visibility: hidden; display: none;">
+                        <div class="w-full h-full bg-gradient-to-br from-stone-800 to-stone-900 rounded-l-lg shadow-2xl flex items-center justify-center p-8">
+                            <div class="text-center text-stone-400">
+                                <i data-lucide="book" class="w-16 h-16 mx-auto mb-4 opacity-50"></i>
+                                <p class="font-serif">三槐堂王氏</p>
+                                <p class="text-sm mt-4">灌云伊山一支</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 翻页按钮 (桌面) -->
+                <div class="absolute inset-y-0 -left-20 hidden sm:flex items-center z-20">
+                    <button id="prevPageDesktop" class="prev-page-btn w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white transition-all shadow-lg backdrop-blur-sm disabled:opacity-30 disabled:cursor-not-allowed" disabled>
+                        <i data-lucide="chevron-left" class="w-8 h-8 mx-auto"></i>
+                    </button>
+                </div>
+                <div class="absolute inset-y-0 -right-20 hidden sm:flex items-center z-20">
+                    <button id="nextPageDesktop" class="next-page-btn w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white transition-all shadow-lg backdrop-blur-sm">
+                        <i data-lucide="chevron-right" class="w-8 h-8 mx-auto"></i>
+                    </button>
+                </div>
+
+                <!-- 移动端翻页按钮 -->
+                <div class="absolute inset-y-0 left-4 flex sm:hidden items-center z-20">
+                    <button id="prevPageMobile" class="prev-page-btn w-10 h-10 rounded-full bg-black/20 hover:bg-black/30 text-white/80 hover:text-white transition-all backdrop-blur-sm disabled:opacity-30 disabled:cursor-not-allowed" disabled>
+                        <i data-lucide="chevron-left" class="w-6 h-6 mx-auto"></i>
+                    </button>
+                </div>
+                <div class="absolute inset-y-0 right-4 flex sm:hidden items-center z-20">
+                    <button id="nextPageMobile" class="next-page-btn w-10 h-10 rounded-full bg-black/20 hover:bg-black/30 text-white/80 hover:text-white transition-all backdrop-blur-sm">
+                        <i data-lucide="chevron-right" class="w-6 h-6 mx-auto"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部页码指示器 -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-4 z-20">
+            <div id="pageDots" class="flex gap-1.5">
+                <!-- 动态生成页码点 -->
+            </div>
+        </div>
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/40 text-xs hidden sm:block z-20">
+            <span id="pageInfo">封面</span> · ← → 翻页 · F 全屏 · Ctrl+F 搜索
+        </div>
+    </div>
+</div>
+
+<!-- 先引入数据文件 -->
+<script src="data.js"></script>
+<!-- 再引入生平册 JS -->
+<script src="static/js/biography.js"></script>
+<script>
+    lucide.createIcons();
+    
+    // 设置全局数据
+    window.STATIC_DATA = FAMILY_DATA;
+    
+    // 移动端菜单切换
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        if (menu) {
+            menu.classList.toggle('hidden');
+        }
+    }
+
+    // 点击链接后自动关闭移动端菜单
+    document.addEventListener('DOMContentLoaded', function() {
+        const mobileMenuLinks = document.querySelectorAll('#mobileMenu a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+    });
+</script>
+</body>
+</html>

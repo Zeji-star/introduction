@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三槐堂王氏 · 宗族起源</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jade: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80', 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d' },
+                        gold: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f' },
+                        cinnabar: { 50: '#fef2f2', 100: '#fee2e2', 200: '#fecaca', 300: '#fca5a5', 400: '#f87171', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c', 800: '#991b1b', 900: '#7f1d1d' },
+                        ink: { 900: '#0a0a0a', 800: '#171717', 700: '#262626', 600: '#404040' }
+                    },
+                    fontFamily: {
+                        serif: ['Noto Serif SC', 'SimSun', 'serif'],
+                        display: ['Ma Shan Zheng', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Noto Serif SC', serif; }
+        .display-font { font-family: 'Ma Shan Zheng', cursive; }
+
+        /* 八卦旋转动画 */
+        @keyframes bagua-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .bagua-spin { animation: bagua-rotate 60s linear infinite; }
+        .bagua-spin-reverse { animation: bagua-rotate 45s linear infinite reverse; }
+
+        /* 光晕效果 */
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .glow-effect { animation: glow-pulse 3s ease-in-out infinite; }
+
+        /* 卷轴展开效果 */
+        @keyframes scroll-unfold {
+            from { max-height: 0; opacity: 0; }
+            to { max-height: 2000px; opacity: 1; }
+        }
+        .scroll-unfold { animation: scroll-unfold 1s ease-out forwards; }
+
+        /* 墨迹晕染效果 */
+        @keyframes ink-spread {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .ink-spread { animation: ink-spread 0.8s ease-out forwards; }
+
+        /* 烟气上升效果 */
+        @keyframes smoke-rise {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-150px) scale(2); opacity: 0; }
+        }
+        .smoke-particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, rgba(255,255,255,0.8), transparent);
+            border-radius: 50%;
+            animation: smoke-rise 3s ease-out forwards;
+        }
+
+        /* 花瓣飘落 */
+        @keyframes petal-fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        .petal {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #fecaca, #fca5a5);
+            border-radius: 50% 0 50% 0;
+            animation: petal-fall 10s linear infinite;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #171717; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #d97706, #b45309); border-radius: 4px; }
+
+        /* 玻璃态效果 - 使用与其他静态页面一致的样式 */
+        .glass-card {
+            background: rgba(22, 22, 22, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(180, 83, 9, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 古卷纹理 */
+        .scroll-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d97706' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* 族谱树连接线 */
+        .tree-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #d97706, transparent);
+        }
+
+        /* 星辰点缀 */
+        .star-dot {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fcd34d;
+            border-radius: 50%;
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+
+        /* 摇签动画 */
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+        .shaking { animation: shake 0.3s ease-in-out infinite; }
+
+        /* 激活状态样式 - 当前页面高亮 */
+        .nav-active {
+            color: #fbbf24 !important;
+            border-bottom: 2px solid #fbbf24;
+            padding-bottom: 4px;
+        }
+    </style>
+</head>
+<body class="bg-ink-900 text-amber-50 min-h-screen scroll-texture">
+
+<!-- 花瓣装饰容器 -->
+<div id="petalsContainer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+<!-- 背景装饰层 -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- 八卦图背景 -->
+    <div class="absolute top-10 right-10 w-64 md:w-96 h-64 md:h-96 opacity-5 bagua-spin">
+        <svg viewBox="0 0 200 200" class="w-full h-full">
+            <circle cx="100" cy="100" r="98" fill="none" stroke="#d97706" stroke-width="2"></circle>
+            <path d="M100,2 A98,98 0 0,1 100,198 A49,49 0 0,0 100,100 A49,49 0 0,1 100,2" fill="#d97706"></path>
+            <circle cx="100" cy="51" r="12" fill="#0a0a0a"></circle>
+            <circle cx="100" cy="149" r="12" fill="#d97706"></circle>
+        </svg>
+    </div>
+    <!-- 星辰点缀 -->
+    <div class="star-dot" style="top: 15%; left: 20%;"></div>
+    <div class="star-dot" style="top: 25%; left: 80%; animation-delay: 0.5s;"></div>
+    <div class="star-dot" style="top: 45%; left: 10%; animation-delay: 1s;"></div>
+    <div class="star-dot" style="top: 65%; left: 90%; animation-delay: 1.5s;"></div>
+    <div class="star-dot" style="top: 85%; left: 30%; animation-delay: 2s;"></div>
+</div>
+
+<!-- 主容器 -->
+<div class="relative z-10">
+    <!-- 导航栏 - 使用与其他静态页面完全一致的样式 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center shadow-lg shadow-gold-500/30">
+                        <span class="text-ink-900 font-bold text-lg display-font">王</span>
+                    </div>
+                    <span class="display-font text-xl md:text-2xl text-gold-400">王氏宗族</span>
+                </div>
+                <div class="hidden lg:flex items-center gap-6 text-sm text-amber-100">
+                    <a href="index.html" class="text-gold-400 border-b-2 border-gold-400 pb-1 transition-colors">宗族起源</a>
+                    <a href="static_members.html" class="hover:text-gold-400 transition-colors">成员列表</a>
+                    <a href="static_tree.html" class="hover:text-gold-400 transition-colors">族谱树</a>
+                    <a href="static_timeline.html" class="hover:text-gold-400 transition-colors">时间轴</a>
+                    <a href="static_statistics.html" class="hover:text-gold-400 transition-colors">统计分析</a>
+                    <a href="static_biography.html" class="hover:text-gold-400 transition-colors">生平册</a>
+                    <a href="static_picture.html" class="hover:text-gold-400 transition-colors">族谱图片</a>
+                </div>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-gold-400">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden lg:hidden glass-card border-t border-gold-900/30">
+            <div class="px-4 py-3 space-y-2 text-sm text-amber-100">
+                <a href="index.html" class="block py-2 text-gold-400 border-b-2 border-gold-400">宗族起源</a>
+                <a href="static_members.html" class="block py-2 hover:text-gold-400">成员列表</a>
+                <a href="static_tree.html" class="block py-2 hover:text-gold-400">族谱树</a>
+                <a href="static_timeline.html" class="block py-2 hover:text-gold-400">时间轴</a>
+                <a href="static_statistics.html" class="block py-2 hover:text-gold-400">统计分析</a>
+                <a href="static_biography.html" class="block py-2 hover:text-gold-400">生平册</a>
+                <a href="static_picture.html" class="block py-2 hover:text-gold-400">族谱图片</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 (增加顶部内边距避开固定导航) -->
+    <header class="pt-24 pb-16 px-4 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <!-- 太极八卦图 -->
+            <div class="relative w-40 h-40 md:w-48 md:h-48 mx-auto mb-8">
+                <div class="absolute inset-0 bagua-spin">
+                    <svg viewBox="0 0 200 200" class="w-full h-full">
+                        <!-- 外圈八卦 -->
+                        <g stroke="#d97706" stroke-width="1.5" fill="none">
+                            <circle cx="100" cy="100" r="95"></circle>
+                            <!-- 乾 -->
+                            <line x1="100" y1="5" x2="100" y2="20"></line>
+                            <line x1="94" y1="5" x2="94" y2="20"></line>
+                            <line x1="106" y1="5" x2="106" y2="20"></line>
+                            <!-- 坤 -->
+                            <line x1="100" y1="180" x2="100" y2="195"></line>
+                            <line x1="88" y1="180" x2="88" y2="195"></line>
+                            <line x1="112" y1="180" x2="112" y2="195"></line>
+                        </g>
+                        <!-- 太极图 -->
+                        <circle cx="100" cy="100" r="60" fill="none" stroke="#d97706" stroke-width="2"></circle>
+                        <path d="M100,40 A60,60 0 0,1 100,160 A30,30 0 0,0 100,100 A30,30 0 0,1 100,40" fill="#d97706"></path>
+                        <circle cx="100" cy="70" r="8" fill="#0a0a0a"></circle>
+                        <circle cx="100" cy="130" r="8" fill="#d97706"></circle>
+                    </svg>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-gold-500/20 to-gold-700/20 backdrop-blur-sm flex items-center justify-center glow-effect">
+                        <span class="display-font text-4xl text-gold-400" id="heroSurname">王</span>
+                    </div>
+                </div>
+            </div>
+            <h1 class="display-font text-4xl md:text-7xl text-gold-400 mb-4 ink-spread" id="heroTitle">伊山王氏宗族</h1>
+            <p class="text-lg md:text-2xl text-gold-200/80 mb-2" id="heroSubtitle">三槐世第 · 太原流芳</p>
+            <p class="text-base md:text-lg text-amber-100/60 mb-8" id="heroLocation">发源地：太原 · 现分布：江苏灌云</p>
+
+            <!-- 统计数据 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-4xl mx-auto">
+                <div class="glass-card rounded-2xl p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                    <div class="text-2xl md:text-4xl font-bold text-gold-400 mb-1" id="statGenerations">18代</div>
+                    <div class="text-xs md:text-sm text-amber-100/60">传承世代</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                    <div class="text-2xl md:text-4xl font-bold text-gold-400 mb-1" id="statPopulation">800+</div>
+                    <div class="text-xs md:text-sm text-amber-100/60">家族成员</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                    <div class="text-2xl md:text-4xl font-bold text-gold-400 mb-1" id="statYears">600年</div>
+                    <div class="text-xs md:text-sm text-amber-100/60">传承历史</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                    <div class="text-2xl md:text-4xl font-bold text-gold-400 mb-1" id="statScholars">书香</div>
+                    <div class="text-xs md:text-sm text-amber-100/60">门第传承</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 宗族起源 -->
+    <section id="origin" class="py-12 md:py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-8 md:mb-12">
+                <h2 class="display-font text-3xl md:text-5xl text-gold-400 mb-4">宗族起源</h2>
+                <div class="w-32 h-0.5 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mb-4"></div>
+                <p class="text-amber-100/70 text-sm md:text-base">源远流长 · 根深叶茂</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                <!-- 起源故事 -->
+                <div class="glass-card rounded-3xl p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cinnabar-600 to-cinnabar-800 flex items-center justify-center">
+                            <i class="fas fa-scroll text-gold-300"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl text-gold-300">迁徙历程</h3>
+                    </div>
+                    <div class="space-y-4 text-amber-100/80 leading-relaxed text-sm md:text-base" id="originStory">
+                        <p>王氏家族，源出姬姓，始祖太子晋。后世枝繁叶茂，形成太原、琅琊、三槐等望族。我灌云一支，相传明初自苏州阊门迁此，始祖嶅公见伊山秀丽，遂定居于此。</p>
+                        <p>核心居住地：<span class="text-gold-400 font-semibold">灌云伊山</span>。家族在此地繁衍生息，开枝散叶，遍布城乡。</p>
+                        <p>家族历经沧桑，有崛起和富裕的时候，也有衰落的时候。但无论顺境逆境，子孙始终保持着坚韧与拼搏的精神，在艰难中求生存，在困苦中谋发展。</p>
+                    </div>
+                </div>
+
+                <!-- 家族精神 -->
+                <div class="glass-card rounded-3xl p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-jade-600 to-jade-800 flex items-center justify-center">
+                            <i class="fas fa-fist-raised text-gold-300"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl text-gold-300">家族精神</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-ink-800/50 hover:bg-ink-700/50 transition-colors">
+                            <h4 class="text-gold-400 font-semibold mb-2 flex items-center gap-2">
+                                <i class="fas fa-book-reader"></i>耕读传家
+                            </h4>
+                            <p class="text-xs md:text-sm text-amber-100/70">祖上重视教育，诗书传家。后代多聪慧，学历高，人才辈出。</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-ink-800/50 hover:bg-ink-700/50 transition-colors">
+                            <h4 class="text-gold-400 font-semibold mb-2 flex items-center gap-2">
+                                <i class="fas fa-heart"></i>孝悌忠信
+                            </h4>
+                            <p class="text-xs md:text-sm text-amber-100/70">尊敬长辈，友爱兄弟，诚实守信，家族和睦。</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-ink-800/50 hover:bg-ink-700/50 transition-colors">
+                            <h4 class="text-gold-400 font-semibold mb-2 flex items-center gap-2">
+                                <i class="fas fa-yin-yang"></i>德行天下
+                            </h4>
+                            <p class="text-xs md:text-sm text-amber-100/70">积善之家必有余庆，家族中多行善事，广结善缘。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 家风家训 (新增互动功能) -->
+    <section id="motto" class="py-12 md:py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-8 md:mb-12">
+                <h2 class="display-font text-3xl md:text-5xl text-gold-400 mb-4">家风家训</h2>
+                <div class="w-32 h-0.5 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mb-4"></div>
+                <p class="text-amber-100/70 text-sm md:text-base">传家至宝 · 立身之本</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                <!-- 家训展示 -->
+                <div class="glass-card rounded-3xl p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center">
+                            <i class="fas fa-book text-ink-900"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl text-gold-300">传世家训</h3>
+                    </div>
+                    <div class="space-y-4 text-center" id="familyMotto">
+                        <p class="text-lg md:text-xl text-gold-200 font-semibold">"孝友传家，诗书继世"</p>
+                        <p class="text-amber-100/80 text-sm md:text-base">孝敬父母，友爱兄弟，勤读诗书，修身齐家。此乃家族立身之本，世代相传之宝。</p>
+                    </div>
+                </div>
+
+                <!-- 家训摇签 (互动) -->
+                <div class="glass-card rounded-3xl p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-jade-600 to-jade-800 flex items-center justify-center">
+                            <i class="fas fa-scroll text-gold-300"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl text-gold-300">今日家训</h3>
+                    </div>
+                    <div class="text-center">
+                        <div class="p-6 rounded-2xl bg-ink-800/50 mb-6 min-h-[100px] flex items-center justify-center">
+                            <p class="text-lg md:text-xl text-gold-200" id="dailyMotto">点击摇签获取今日家训</p>
+                        </div>
+                        <button onclick="shakeForMotto()" id="mottoBtn" class="px-6 py-3 rounded-full bg-gradient-to-r from-jade-700 to-jade-800 text-gold-300 font-semibold hover:from-jade-600 hover:to-jade-700 transition-all transform hover:scale-105 flex items-center gap-2 mx-auto text-sm md:text-base">
+                            <i class="fas fa-hand-pointer"></i>
+                            摇签获取
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 先贤列传 -->
+    <section id="figures" class="py-12 md:py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-8 md:mb-12">
+                <h2 class="display-font text-3xl md:text-5xl text-gold-400 mb-4">先贤列传</h2>
+                <div class="w-32 h-0.5 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mb-4"></div>
+                <p class="text-amber-100/70 text-sm md:text-base">传奇人物 · 光耀门楣</p>
+            </div>
+
+            <!-- 人物卡片 -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6" id="figuresGrid">
+                <!-- 人物卡片将由JS生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 谱系查询 -->
+    <section id="search" class="py-12 md:py-16 px-4 bg-gradient-to-b from-transparent via-ink-800/50 to-transparent">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-8 md:mb-12">
+                <h2 class="display-font text-3xl md:text-5xl text-gold-400 mb-4">谱系查询</h2>
+                <div class="w-32 h-0.5 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mb-4"></div>
+                <p class="text-amber-100/70 text-sm md:text-base">寻根问祖 · 血脉相连</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 md:p-8">
+                <!-- 查询表单 -->
+                <div class="grid sm:grid-cols-2 gap-4 md:gap-6 mb-8">
+                    <div>
+                        <label class="block text-gold-300 mb-2 text-sm">输入姓名查询</label>
+                        <div class="relative">
+                            <input type="text" id="searchName" placeholder="请输入姓名..." class="w-full px-4 py-3 rounded-xl bg-ink-800/50 border border-gold-700/30 text-amber-50 placeholder-amber-100/40 focus:outline-none focus:border-gold-500 transition-colors text-sm md:text-base">
+                            <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-gold-500/50"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gold-300 mb-2 text-sm">选择辈分</label>
+                        <select id="searchGeneration" class="w-full px-4 py-3 rounded-xl bg-ink-800/50 border border-gold-700/30 text-amber-50 focus:outline-none focus:border-gold-500 transition-colors text-sm md:text-base">
+                            <option value="">全部辈分</option>
+                            <!-- 由JS填充 -->
+                        </select>
+                    </div>
+                </div>
+                <button onclick="searchFamily()" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-600 to-gold-700 text-ink-900 font-semibold hover:from-gold-500 hover:to-gold-600 transition-all transform hover:scale-[1.02] mb-8 text-sm md:text-base">
+                    查询谱系
+                </button>
+
+                <!-- 查询结果 -->
+                <div id="searchResults" class="hidden">
+                    <div class="border-t border-gold-700/30 pt-8">
+                        <h3 class="text-lg md:text-xl text-gold-300 mb-4 flex items-center gap-2">
+                            <i class="fas fa-users"></i>
+                            查询结果
+                        </h3>
+                        <div id="resultsList" class="space-y-4">
+                            <!-- 结果将由JS生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-12 px-4 border-t border-gold-700/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-8">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center mx-auto mb-4 glow-effect">
+                    <span class="display-font text-3xl text-ink-900" id="footerSurname">王</span>
+                </div>
+                <h3 class="display-font text-2xl md:text-3xl text-gold-400 mb-2" id="footerTitle">王氏宗族</h3>
+                <p class="text-amber-100/60 text-sm md:text-base">承先启后 · 光耀千秋</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 md:gap-6 mb-8 text-xs md:text-sm text-amber-100/60">
+                <a href="#origin" class="hover:text-gold-400 transition-colors">宗族起源</a>
+                <a href="static_members.html" class="hover:text-gold-400 transition-colors">成员列表</a>
+                <a href="static_tree.html" class="hover:text-gold-400 transition-colors">族谱树</a>
+                <a href="static_timeline.html" class="hover:text-gold-400 transition-colors">时间轴</a>
+                <a href="static_statistics.html" class="hover:text-gold-400 transition-colors">统计分析</a>
+                <a href="static_biography.html" class="hover:text-gold-400 transition-colors">生平册</a>
+                <a href="static_picture.html" class="hover:text-gold-400 transition-colors">族谱图片</a>
+            </div>
+            <div class="text-center text-xs text-amber-100/40">
+                <p>王氏宗族 · 版权所有</p>
+                <p class="mt-1">族谱修订：公元<span id="currentYear">2024</span>年</p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // ==================== 配置数据（王氏） ====================
+    const FAMILY_CONFIG = {
+        surname: "王",           // 姓氏
+        title: "王氏宗族",        // 宗族标题
+        subtitle: "三槐世第 · 太原流芳", // 副标题
+        location: "发源地：太原 · 现分布：江苏灌云", // 地理信息
+        generations: 18,         // 传承代数
+        population: "800+",      // 家族成员数量
+        history: "600年",        // 传承历史
+        // 字辈（按顺序，示例）
+        ziBei: ["绍", "承", "先", "志", "克", "昌", "厥", "后", "诗", "礼", "传", "家", "忠", "厚", "永", "久"],
+        // 家族起源故事
+        originStory: `<p>王氏家族，源出姬姓，始祖太子晋。后世枝繁叶茂，形成太原、琅琊、三槐等望族。我灌云一支，相传明初自苏州阊门迁此，始祖嶅公见伊山秀丽，遂定居于此。</p>
+<p>核心居住地：<span class="text-gold-400 font-semibold">灌云伊山</span>。家族在此地繁衍生息，开枝散叶，遍布城乡。</p>
+<p>家族历经沧桑，有崛起和富裕的时候，也有衰落的时候。但无论顺境逆境，子孙始终保持着坚韧与拼搏的精神，在艰难中求生存，在困苦中谋发展。</p>`,
+        // 传世家训
+        motto: "孝友传家，诗书继世",
+        mottoDesc: "孝敬父母，友爱兄弟，勤读诗书，修身齐家。此乃家族立身之本，世代相传之宝。"
+    };
+
+    // ==================== 家族成员数据库（示例） ====================
+    const familyDatabase = [
+        { name: "王嶅公", ziBei: "绍", generation: 1, birth: "约1368", death: "约1430", title: "一世祖", description: "明初自苏州迁灌云，定居伊山，开基立业。" },
+        { name: "王承祖", ziBei: "承", generation: 2, birth: "约1400", death: "约1470", title: "二世祖", description: "承父业，扩田产，家族始兴。" },
+        { name: "王先德", ziBei: "先", generation: 3, birth: "约1430", death: "约1500", title: "三世祖", description: "乐善好施，乡里称颂。" },
+        { name: "王志学", ziBei: "志", generation: 4, birth: "约1460", death: "约1530", title: "四世祖", description: "读书入仕，任县丞。" },
+        { name: "王克勤", ziBei: "克", generation: 5, birth: "约1490", death: "约1560", title: "五世祖", description: "勤俭持家，家道中兴。" },
+        { name: "王昌言", ziBei: "昌", generation: 6, birth: "约1520", death: "约1590", title: "六世祖", description: "精通医术，活人无数。" },
+        { name: "王厥修", ziBei: "厥", generation: 7, birth: "约1550", death: "约1620", title: "七世祖", description: "晚明秀才，设馆授徒。" },
+        { name: "王后仁", ziBei: "后", generation: 8, birth: "约1580", death: "约1650", title: "八世", description: "清初避乱，保全家族。" },
+        { name: "王诗礼", ziBei: "诗", generation: 9, birth: "约1610", death: "约1680", title: "九世", description: "参与修谱，功在千秋。" },
+        { name: "王礼周", ziBei: "礼", generation: 10, birth: "约1640", death: "约1710", title: "十世", description: "经商有成，修桥铺路。" }
+    ];
+
+    // ==================== 先贤数据 ====================
+    const figuresData = [
+        {
+            name: "王嶅公",
+            ziBei: "绍",
+            birth: "约1368",
+            death: "约1430",
+            title: "一世祖 · 开基始祖",
+            description: "明初洪武赶散，自苏州阊门迁至灌云伊山，见此地风景秀丽，遂定居。披荆斩棘，开垦荒地，为王氏基业奠定基础。",
+            achievements: ["迁灌始祖", "开基立业", "耕读传家"]
+        },
+        {
+            name: "王志学",
+            ziBei: "志",
+            birth: "约1460",
+            death: "约1530",
+            title: "四世祖 · 县丞",
+            description: "勤奋好学，科举入仕，任县丞。为官清廉，造福一方。晚年回乡创办私塾，教育族中子弟。",
+            achievements: ["科举入仕", "为官清廉", "兴办教育"]
+        },
+        {
+            name: "王昌言",
+            ziBei: "昌",
+            birth: "约1520",
+            death: "约1590",
+            title: "六世祖 · 名医",
+            description: "精研岐黄之术，悬壶济世，尤擅伤寒。每逢疫病，免费施药，活人无数，乡民感念其德。",
+            achievements: ["名医", "施药救民", "德高望重"]
+        }
+    ];
+
+    // ==================== 家训库 ====================
+    const mottoLibrary = [
+        "尊祖敬宗，孝悌传家。",
+        "读书为重，耕田为本。",
+        "勤俭持家，诚信待人。",
+        "积善之家，必有余庆。",
+        "宁可直中取，不可曲中求。",
+        "人无远虑，必有近忧。",
+        "吃得苦中苦，方为人上人。",
+        "家有千金，不如日进分文。",
+        "养不教，父之过；教不严，师之惰。",
+        "君子爱财，取之有道。"
+    ];
+
+    // ==================== 初始化页面 ====================
+    document.addEventListener('DOMContentLoaded', function () {
+        applyConfig();
+        renderFigures();
+        populateSearchSelect();
+        createPetals();
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    });
+
+    // 应用配置
+    function applyConfig() {
+        document.getElementById('navSurname').textContent = FAMILY_CONFIG.surname;
+        document.getElementById('navTitle').textContent = FAMILY_CONFIG.title;
+        document.getElementById('heroSurname').textContent = FAMILY_CONFIG.surname;
+        document.getElementById('heroTitle').textContent = FAMILY_CONFIG.title + '谱';
+        document.getElementById('heroSubtitle').textContent = FAMILY_CONFIG.subtitle;
+        document.getElementById('heroLocation').textContent = FAMILY_CONFIG.location;
+        document.getElementById('statGenerations').textContent = FAMILY_CONFIG.generations + '代';
+        document.getElementById('statPopulation').textContent = FAMILY_CONFIG.population;
+        document.getElementById('statYears').textContent = FAMILY_CONFIG.history;
+        document.getElementById('statScholars').textContent = '书香';
+        document.getElementById('originStory').innerHTML = FAMILY_CONFIG.originStory;
+        document.getElementById('familyMotto').innerHTML = `
+            <p class="text-lg md:text-xl text-gold-200 font-semibold">"${FAMILY_CONFIG.motto}"</p>
+            <p class="text-amber-100/80 text-sm md:text-base">${FAMILY_CONFIG.mottoDesc}</p>
+        `;
+        document.getElementById('footerSurname').textContent = FAMILY_CONFIG.surname;
+        document.getElementById('footerTitle').textContent = FAMILY_CONFIG.title;
+    }
+
+    // 渲染人物卡片
+    function renderFigures() {
+        const container = document.getElementById('figuresGrid');
+        container.innerHTML = figuresData.map(figure => `
+            <div class="glass-card rounded-3xl p-5 md:p-6 hover:bg-ink-700/30 transition-all">
+                <div class="flex items-center gap-3 md:gap-4 mb-4">
+                    <div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center flex-shrink-0">
+                        <span class="text-ink-900 font-bold text-xl md:text-2xl">${figure.ziBei}</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg md:text-xl text-gold-300 font-semibold">${figure.name}</h3>
+                        <p class="text-xs md:text-sm text-amber-100/60">${figure.title}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 text-xs md:text-sm text-amber-100/70 mb-3">
+                    <span><i class="fas fa-birthday-cake text-gold-500 mr-1"></i>${figure.birth}</span>
+                    ${figure.death ? `<span><i class="fas fa-cross text-cinnabar-500 mr-1"></i>${figure.death}</span>` : '<span><i class="fas fa-heart text-jade-500 mr-1"></i>健在</span>'}
+                </div>
+                <p class="text-amber-100/80 text-xs md:text-sm leading-relaxed mb-4">${figure.description}</p>
+                <div class="flex flex-wrap gap-1 md:gap-2">
+                    ${figure.achievements.map(a => `<span class="px-2 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs">${a}</span>`).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // 填充搜索下拉框
+    function populateSearchSelect() {
+        const select = document.getElementById('searchGeneration');
+        FAMILY_CONFIG.ziBei.forEach((z, i) => {
+            const option = document.createElement('option');
+            option.value = z;
+            option.textContent = `第${i + 1}世 · ${z}字辈`;
+            select.appendChild(option);
+        });
+    }
+
+    // 搜索家族成员
+    function searchFamily() {
+        const nameInput = document.getElementById('searchName').value.trim();
+        const generationSelect = document.getElementById('searchGeneration').value;
+        const resultsContainer = document.getElementById('searchResults');
+        const resultsList = document.getElementById('resultsList');
+
+        let results = familyDatabase;
+
+        if (nameInput) {
+            results = results.filter(m => m.name.includes(nameInput));
+        }
+        if (generationSelect) {
+            results = results.filter(m => m.ziBei === generationSelect);
+        }
+
+        resultsContainer.classList.remove('hidden');
+
+        if (results.length === 0) {
+            resultsList.innerHTML = `
+                <div class="text-center py-8">
+                    <i class="fas fa-search text-4xl text-gold-500/30 mb-4"></i>
+                    <p class="text-amber-100/60">未找到匹配的家族成员</p>
+                </div>
+            `;
+        } else {
+            resultsList.innerHTML = results.map(member => `
+                <div class="p-4 rounded-2xl bg-ink-800/50 hover:bg-ink-700/50 transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gold-500/20 flex items-center justify-center">
+                                <span class="text-gold-400 font-semibold text-base md:text-lg">${member.ziBei}</span>
+                            </div>
+                            <div>
+                                <h4 class="text-gold-300 font-semibold text-sm md:text-base">${member.name}</h4>
+                                <p class="text-xs text-amber-100/50">${member.title} · ${member.ziBei}字辈</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs md:text-sm text-gold-400">第${member.generation}世</p>
+                            <p class="text-xs text-amber-100/50">${member.birth}${member.death ? ' - ' + member.death : ' - 今'}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+
+    // 摇签获取家训
+    function shakeForMotto() {
+        const btn = document.getElementById('mottoBtn');
+        const mottoEl = document.getElementById('dailyMotto');
+
+        btn.classList.add('shaking');
+        setTimeout(() => {
+            btn.classList.remove('shaking');
+            const randomMotto = mottoLibrary[Math.floor(Math.random() * mottoLibrary.length)];
+            mottoEl.textContent = randomMotto;
+            mottoEl.classList.add('text-gold-400');
+            setTimeout(() => mottoEl.classList.remove('text-gold-400'), 500);
+        }, 1000);
+    }
+
+    // 创建花瓣飘落效果
+    function createPetals() {
+        const container = document.getElementById('petalsContainer');
+        for (let i = 0; i < 15; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDelay = Math.random() * 10 + 's';
+            petal.style.animationDuration = (8 + Math.random() * 7) + 's';
+            petal.style.opacity = 0.3 + Math.random() * 0.4;
+            container.appendChild(petal);
+        }
+    }
+
+    // 移动端菜单切换
+    function toggleMobileMenu() {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.getElementById('mobileMenu').classList.add('hidden');
+            }
+        });
+    });
+</script>
+</body>
+</html>
